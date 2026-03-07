@@ -1,0 +1,14 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pandas==2.3.2
+scikit-learn==1.7.1
+joblib==1.5.2
+sqlalchemy==2.0.43
+pydantic==2.11.7
+pydantic-settings==2.11.0
+python-multipart==0.0.20
+prometheus-client==0.22.1
+kfp==2.14.3
+psycopg2-binary==2.9.10
+pytest==8.4.2
+httpx==0.28.1

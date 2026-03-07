@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+artifacts/models/*.joblib
+artifacts/models/model_version.txt
+data/logwise.db
+.pytest_cache/

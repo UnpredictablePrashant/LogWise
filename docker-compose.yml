@@ -1,0 +1,62 @@
+services:
+  api:
+    build: .
+    container_name: logwise-api
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - minio
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
+  postgres:
+    image: postgres:16
+    container_name: logwise-postgres
+    environment:
+      POSTGRES_USER: logwise
+      POSTGRES_PASSWORD: logwise
+      POSTGRES_DB: logwise
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  minio:
+    image: minio/minio:latest
+    container_name: logwise-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: logwise-prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: logwise-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  pgdata:
+  minio_data:
